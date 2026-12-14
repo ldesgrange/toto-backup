@@ -23,6 +23,12 @@ jobs:
         with:
           cache_key_prefix: mise-v1
 
+      - name: Tools audit
+        run: mise audit --no-global
+
+      - name: Pip audit
+        run: mise run audit
+
       - name: ShellCheck
         run: mise run shellcheck
 
@@ -39,9 +45,6 @@ jobs:
 
       - name: Mypy
         run: mise run mypy
-
-      - name: Pip audit
-        run: mise run audit
 
   Test:
     strategy:
