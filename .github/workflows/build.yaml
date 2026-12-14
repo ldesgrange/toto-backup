@@ -23,6 +23,12 @@ jobs:
         with:
           cache_key_prefix: mise-v1
 
+      - name: Tools audit
+        run: mise audit --no-global
+
+      - name: Pip audit
+        run: mise run audit
+
       - name: ShellCheck
         run: mise run shellcheck
 
@@ -40,14 +46,11 @@ jobs:
       - name: Mypy
         run: mise run mypy
 
-      - name: Pip audit
-        run: mise run audit
-
   Test:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ "3.11", "3.12", "3.13", "3.14" ]
+        python-version: [ "3.11", "3.12", "3.13", "3.14", "3.15" ]
         os: [ ubuntu-latest, windows-latest, macos-latest ]
     runs-on: ${{ matrix.os }}
     permissions:
