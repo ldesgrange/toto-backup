@@ -1,6 +1,7 @@
 [settings]
 experimental = true # So hooks are run.
 lockfile = true
+minimum_release_age = "3d"
 
 [tools]
 opencode = "latest"
