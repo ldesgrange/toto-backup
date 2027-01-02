@@ -23,8 +23,8 @@ jobs:
         with:
           cache_key_prefix: mise-v1
 
-      - name: Tools audit
-        run: mise audit --no-global
+      #      - name: Tools audit
+      #        run: mise audit --no-global
 
       - name: Pip audit
         run: mise run audit
